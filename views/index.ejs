@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking Appointment App</title>
+</head>
+<body>
+
+  <h2>Book Appointment</h2>
+
+  <form id="userForm">
+    <input type="text" name="userName" placeholder="Username" required />
+    <br /><br />
+
+    <input type="email" name="email" placeholder="Email" required />
+    <br /><br />
+
+    <input type="text" name="phoneNumber" placeholder="Phone Number" required />
+    <br /><br />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <hr />
+
+  <h3>Booked Appointments</h3>
+
+  <ul id="userList">
+    <% if (users && users.length > 0) { %>
+      <% users.forEach(user => { %>
+        <li>
+          <%= user.userName %> |
+          <%= user.email %> |
+          <%= user.phoneNumber %>
+        </li>
+      <% }) %>
+    <% } else { %>
+      <li>No appointments yet</li>
+    <% } %>
+  </ul>
+<script src="/script.js"></script>
+
+</body>
+</html>
